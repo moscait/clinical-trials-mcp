@@ -3,40 +3,240 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Clinical Trials MCP Servers</title>
+    <title>Find Cancer Clinical Trials with Your AI Assistant</title>
     <style>
       body {
         font-family: system-ui, -apple-system, sans-serif;
         max-width: 720px;
-        margin: 3rem auto;
+        margin: 2.5rem auto;
         padding: 0 1.25rem;
-        line-height: 1.6;
+        line-height: 1.65;
+        font-size: 18px;
         color: #1a1a1a;
       }
+      h1 { margin-bottom: 0.25rem; line-height: 1.25; }
+      h2 { margin-top: 2.25rem; }
+      p.lead { color: #4b5563; margin-top: 0.5rem; }
       code {
         background: #f3f4f6;
         padding: 0.15rem 0.4rem;
         border-radius: 4px;
-        font-size: 0.92em;
+        font-size: 0.9em;
+        word-break: break-all;
       }
       .card {
         border: 1px solid #e5e7eb;
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 1rem 1.25rem;
         margin: 1rem 0;
       }
-      h1 { margin-bottom: 0.25rem; }
-      p.lead { color: #4b5563; margin-top: 0; }
+      .link-box {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+        background: #eff6ff;
+        border: 2px solid #3b82f6;
+        border-radius: 10px;
+        padding: 1rem;
+        margin: 1rem 0;
+      }
+      .link-box input {
+        flex: 1 1 320px;
+        font-size: 16px;
+        padding: 0.6rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-family: ui-monospace, monospace;
+      }
+      button {
+        font-size: 17px;
+        padding: 0.6rem 1.2rem;
+        border: none;
+        border-radius: 6px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+      }
+      button:hover { background: #1d4ed8; }
+      details {
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        margin: 0.75rem 0;
+        padding: 0 1.25rem;
+      }
+      details[open] { padding-bottom: 0.75rem; }
+      summary {
+        cursor: pointer;
+        font-size: 1.15rem;
+        font-weight: 600;
+        padding: 0.9rem 0;
+      }
+      .note {
+        background: #fefce8;
+        border-left: 4px solid #eab308;
+        padding: 0.6rem 1rem;
+        border-radius: 4px;
+        margin: 0.75rem 0;
+      }
+      .important {
+        background: #fef2f2;
+        border-left: 4px solid #dc2626;
+        padding: 0.75rem 1rem;
+        border-radius: 4px;
+      }
+      ol li, ul li { margin: 0.35rem 0; }
+      .small { font-size: 0.9rem; color: #6b7280; }
     </style>
   </head>
   <body>
-    <h1>Clinical Trials MCP Servers</h1>
+    <h1>Find Cancer Clinical Trials with Your AI Assistant</h1>
     <p class="lead">
-      Remote Model Context Protocol (MCP) endpoints over Streamable HTTP.
+      Connect the AI app you already use to the official U.S. government list of
+      clinical trials (ClinicalTrials.gov). Then ask questions in everyday
+      language, such as "What trials near me are open for my type of cancer?"
     </p>
 
+    <h2>Step 1: Copy this link</h2>
+    <div class="link-box">
+      <input
+        id="mcp-url"
+        type="text"
+        readonly
+        value="https://clinical-trials-mcp.netlify.app/mcp/clinicaltrials-gov"
+        aria-label="Clinical trials connector link"
+      />
+      <button id="copy-btn" type="button">Copy link</button>
+    </div>
+    <p>You'll paste this link into your AI app in Step 2.</p>
+
+    <h2>Step 2: Add it to your AI app</h2>
+    <p>Click the app you use to see the steps. Use a <strong>computer web browser</strong> for this one-time setup. After that, it also works in the phone app.</p>
+
+    <details>
+      <summary>Claude (free accounts work)</summary>
+      <ol>
+        <li>Go to <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> and sign in.</li>
+        <li>Click your name or initials in the bottom-left corner, then click <strong>Settings</strong>.</li>
+        <li>Click <strong>Connectors</strong>.</li>
+        <li>Click <strong>Add custom connector</strong>.</li>
+        <li>For the name, type <strong>Clinical Trials</strong>.</li>
+        <li>Paste the link from Step 1 into the URL box.</li>
+        <li>Click <strong>Add</strong>. Done!</li>
+      </ol>
+      <p class="note">Free Claude accounts can add one custom connector. If you'd rather not pay for a subscription, this is the easiest choice.</p>
+    </details>
+
+    <details>
+      <summary>ChatGPT (paid plan needed)</summary>
+      <ol>
+        <li>Go to <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> and sign in.</li>
+        <li>In the left sidebar, click <strong>Plugins</strong>.</li>
+        <li>Click <strong>Add</strong> (top right), then <strong>Add custom MCP server</strong>.</li>
+        <li>For the name, type <strong>Clinical Trials</strong>.</li>
+        <li>Paste the link from Step 1 into the <strong>Server URL</strong> box.</li>
+        <li>If it asks about sign-in or authentication, choose <strong>None</strong>.</li>
+        <li>Click <strong>Add</strong> or <strong>Create</strong>. Done!</li>
+      </ol>
+      <p class="note">
+        Requires ChatGPT Plus, Pro, or a work plan. If you don't see
+        <strong>Plugins</strong>, try <strong>Settings → Apps → Advanced
+        settings</strong>, turn on <strong>Developer mode</strong>, and then
+        click <strong>Create</strong>. ChatGPT renames these menus often.
+      </p>
+    </details>
+
+    <details>
+      <summary>Gemini</summary>
+      <ol>
+        <li>Go to <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> and sign in with your personal Google account.</li>
+        <li>In the menu on the left, click <strong>Customize</strong>.</li>
+        <li>At the top, click <strong>Connectors</strong>.</li>
+        <li>Click <strong>+ Custom</strong> (top right).</li>
+        <li>For the name, type <strong>Clinical Trials</strong>.</li>
+        <li>Paste the link from Step 1 into the <strong>MCP server URL</strong> box.</li>
+        <li>Click <strong>Add</strong> or <strong>Connect</strong>. Done!</li>
+      </ol>
+      <p class="note">
+        Google currently offers this only to adults in the U.S. with a personal
+        (not work or school) account. When you ask a question, type
+        <strong>@Clinical Trials</strong> at the start so Gemini uses it.
+      </p>
+    </details>
+
+    <details>
+      <summary>Grok (paid plan needed)</summary>
+      <ol>
+        <li>Go to <a href="https://grok.com/connectors" target="_blank" rel="noopener">grok.com/connectors</a> and sign in.</li>
+        <li>Click <strong>New Connector</strong>, then <strong>Custom</strong>.</li>
+        <li>For the name, type <strong>Clinical Trials</strong>.</li>
+        <li>Paste the link from Step 1 into the URL box.</li>
+        <li>Click <strong>Add</strong>. Done!</li>
+      </ol>
+      <p class="note">Custom connectors need a paid Grok plan.</p>
+    </details>
+
+    <details>
+      <summary>Microsoft Copilot</summary>
+      <p>
+        <strong>The free Microsoft Copilot app can't use add-ons like this yet.</strong>
+        The simplest option is to make a free Claude account and follow the
+        Claude steps above. It takes about two minutes.
+      </p>
+      <p class="small">
+        If you use Copilot through work, your IT department can add the link
+        from Step 1 using Copilot Studio. If you use GitHub Copilot in VS Code,
+        open the Command Palette, run <strong>MCP: Add Server</strong>, choose
+        <strong>HTTP</strong>, and paste the link.
+      </p>
+    </details>
+
+    <h2>Step 3: Ask your question</h2>
+    <p>Start a new chat and ask in your own words. The more details you give, the better the results. Some examples:</p>
     <div class="card">
-      <h2>ClinicalTrials.gov API v2</h2>
+      <ul>
+        <li>"I have stage 3 HER2-positive breast cancer and live near Columbus, Ohio. What clinical trials are recruiting near me? Explain who can join in simple terms."</li>
+        <li>"My dad is 68 with non-small cell lung cancer that came back after chemo. Are there trials he might qualify for within 100 miles of Denver?"</li>
+        <li>"Explain trial [paste the trial's NCT number] to me like I'm not a doctor. What would I have to do, and how often would I need to go in?"</li>
+        <li>"Make a list of the questions I should ask my oncologist about these trials."</li>
+      </ul>
+    </div>
+    <p class="small">
+      If the AI doesn't seem to be using the trial search, add "Use the Clinical
+      Trials connector" to your question.
+    </p>
+
+    <h2>Please keep in mind</h2>
+    <div class="important">
+      <p>
+        <strong>This is a tool to help you find options. It is not medical advice.</strong>
+        AI can make mistakes. Always bring any trials you find to your
+        oncologist or care team. They can tell you whether a trial is right for you.
+      </p>
+      <p>
+        Free help from a real person is also available: the National Cancer
+        Institute's Cancer Information Service can help you look for trials.
+        Call <strong><a href="tel:18004226237">1-800-4-CANCER</a></strong>
+        (1-800-422-6237).
+      </p>
+      <p class="small">
+        Avoid sharing your name, birth date, or other identifying details with
+        any AI app. Your diagnosis, age, and general location are enough.
+      </p>
+    </div>
+
+    <p class="small" style="margin-top: 2rem;">
+      Steps last checked December 2026. AI apps change their menus often, so the
+      buttons may look a little different.
+    </p>
+
+    <hr style="margin-top: 3rem;" />
+
+    <h2>For technical users</h2>
+    <p class="small">Remote Model Context Protocol (MCP) endpoints over Streamable HTTP.</p>
+
+    <div class="card">
+      <h3>ClinicalTrials.gov API v2</h3>
       <p>Endpoint: <code>/mcp/clinicaltrials-gov</code></p>
       <p>
         Queries <code>https://clinicaltrials.gov/api/v2</code> (no API key
@@ -45,8 +245,12 @@
       </p>
     </div>
 
+    <!--
+      NCI CTS server hidden for now: it relies on an NCI_API_KEY with usage limits.
+      Uncomment to list it again.
+
     <div class="card">
-      <h2>NCI Cancer Clinical Trials Search (CTS) API v2</h2>
+      <h3>NCI Cancer Clinical Trials Search (CTS) API v2</h3>
       <p>Endpoint: <code>/mcp/nci-cts</code></p>
       <p>
         Queries <code>https://clinicaltrialsapi.cancer.gov/api/v2</code>
@@ -54,5 +258,21 @@
         variables).
       </p>
     </div>
+    -->
+
+    <script>
+      document.getElementById("copy-btn").addEventListener("click", async () => {
+        const input = document.getElementById("mcp-url");
+        const btn = document.getElementById("copy-btn");
+        try {
+          await navigator.clipboard.writeText(input.value);
+        } catch {
+          input.select();
+          document.execCommand("copy");
+        }
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy link"), 2000);
+      });
+    </script>
   </body>
 </html>
