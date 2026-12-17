@@ -12,6 +12,12 @@ Two standalone TypeScript [Model Context Protocol (MCP)](https://modelcontextpro
    - Requires a free developer API key passed via `NCI_API_KEY` (`x-api-key` header).
    - Docs & Swagger UI: https://clinicaltrialsapi.cancer.gov ([/doc](https://clinicaltrialsapi.cancer.gov/doc))
 
+### For patients and families
+
+The hosted ClinicalTrials.gov server has a plain-language setup guide at **https://clinical-trials-mcp.netlify.app**. It walks non-technical users through connecting Claude, ChatGPT, Gemini, Grok, or Microsoft Copilot, and has a feedback form. The page source is [`public/index.html`](public/index.html).
+
+> **Hosted NCI CTS endpoint:** not offered publicly for now because the NCI API key has usage limits. Its listing is commented out in `public/index.html`. You can still run it locally or on your own deployment with your own key.
+
 ---
 
 ## Quick Start
@@ -68,10 +74,10 @@ Once launched, open the local Inspector URL printed in your terminal, click **Co
 
 Both servers are also wired as stateless Netlify Functions using `WebStandardStreamableHTTPServerTransport`:
 
-| Server | Remote MCP Endpoint |
-| --- | --- |
-| ClinicalTrials.gov | `https://<your-site>.netlify.app/mcp/clinicaltrials-gov` |
-| NCI CTS | `https://<your-site>.netlify.app/mcp/nci-cts` |
+| Server | Remote MCP Endpoint | Status |
+| --- | --- | --- |
+| ClinicalTrials.gov | `https://clinical-trials-mcp.netlify.app/mcp/clinicaltrials-gov` | Public |
+| NCI CTS | `https://<your-site>.netlify.app/mcp/nci-cts` | Self-host with your own `NCI_API_KEY` |
 
 ### Local Netlify Testing (`netlify dev`)
 
@@ -85,29 +91,81 @@ Both servers are also wired as stateless Netlify Functions using `WebStandardStr
 
 ### Deploying to Netlify
 
-1. Connect this repository in Netlify (or run `npx netlify deploy --prod`). Netlify automatically picks up `netlify.toml`, builds the workspaces, publishes `public/index.html`, and bundles `netlify/functions/`.
+1. Connect this repository in Netlify (or run `npx netlify deploy --prod`). Netlify automatically picks up `netlify.toml`, builds the workspaces, publishes `public/` (the setup guide and `thanks.html`), and bundles `netlify/functions/`.
 2. In **Site configuration → Environment variables**, set:
    - `NCI_API_KEY` — required for `/mcp/nci-cts`.
    - `MCP_AUTH_TOKEN` *(optional)* — if set, both remote endpoints require an `Authorization: Bearer <MCP_AUTH_TOKEN>` header (recommended if you want to restrict who can consume your NCI API key quota).
 
 ### Remote MCP Client Configuration
 
-For MCP clients that support remote Streamable HTTP servers (include the `headers` block on **both** servers if you set `MCP_AUTH_TOKEN`, or omit `headers` on both if left unset):
+The examples below use the public ClinicalTrials.gov endpoint. To add a self-hosted NCI CTS endpoint, repeat the same step with `https://<your-site>.netlify.app/mcp/nci-cts`. *(If you set `MCP_AUTH_TOKEN` in Netlify, include `"headers": { "Authorization": "Bearer YOUR_MCP_AUTH_TOKEN" }` on each server; otherwise omit `headers`.)*
+
+#### Consumer chat apps (web UI)
+
+These steps were last checked in December 2026. The menus change often.
+
+| App | Where to add it | Plan |
+| --- | --- | --- |
+| Claude (claude.ai / Desktop) | **Settings → Connectors → Add custom connector** | Free (1 custom connector), paid |
+| ChatGPT | **Plugins → Add → Add custom MCP server** (older UI: **Settings → Apps → Advanced settings → Developer mode → Create**) | Paid plans only; web only |
+| Gemini app | **Customize** (left menu) **→ Connectors → + Custom** | U.S., 18+, personal accounts |
+| Grok | **grok.com/connectors → New Connector → Custom** | Paid plans |
+| Microsoft Copilot | Not supported in the free consumer app. For work accounts, use Copilot Studio (**Tools → Add a tool → Model Context Protocol**) | Copilot Studio license |
+
+In each one, paste `https://clinical-trials-mcp.netlify.app/mcp/clinicaltrials-gov` and choose no authentication.
+
+#### Claude Code (CLI)
+
+```bash
+claude mcp add --transport http clinicaltrials-gov https://clinical-trials-mcp.netlify.app/mcp/clinicaltrials-gov
+```
+
+*(Append `--header "Authorization: Bearer YOUR_MCP_AUTH_TOKEN"` if `MCP_AUTH_TOKEN` is enabled.)*
+
+#### GitHub Copilot (VS Code)
+
+Run **MCP: Add Server** from the Command Palette and choose **HTTP**, or add to `.vscode/mcp.json` (workspace) or your User `mcp.json`:
+
+```json
+{
+  "servers": {
+    "clinicaltrials-gov": {
+      "type": "http",
+      "url": "https://clinical-trials-mcp.netlify.app/mcp/clinicaltrials-gov"
+    }
+  }
+}
+```
+
+#### Gemini CLI
+
+Add to `~/.gemini/settings.json` (global) or `.gemini/settings.json` (project). Gemini CLI uses `httpUrl` for Streamable HTTP servers:
 
 ```json
 {
   "mcpServers": {
     "clinicaltrials-gov": {
-      "url": "https://<your-site>.netlify.app/mcp/clinicaltrials-gov",
-      "headers": {
-        "Authorization": "Bearer YOUR_MCP_AUTH_TOKEN"
-      }
-    },
-    "nci-cts": {
-      "url": "https://<your-site>.netlify.app/mcp/nci-cts",
-      "headers": {
-        "Authorization": "Bearer YOUR_MCP_AUTH_TOKEN"
-      }
+      "httpUrl": "https://clinical-trials-mcp.netlify.app/mcp/clinicaltrials-gov"
+    }
+  }
+}
+```
+
+Or register via the CLI:
+
+```bash
+gemini mcp add --transport http clinicaltrials-gov https://clinical-trials-mcp.netlify.app/mcp/clinicaltrials-gov
+```
+
+#### LM Studio (Local Models)
+
+Open **Program** (right sidebar) → **Install → Edit mcp.json** (or edit `~/.lmstudio/mcp.json` directly):
+
+```json
+{
+  "mcpServers": {
+    "clinicaltrials-gov": {
+      "url": "https://clinical-trials-mcp.netlify.app/mcp/clinicaltrials-gov"
     }
   }
 }
@@ -115,9 +173,9 @@ For MCP clients that support remote Streamable HTTP servers (include the `header
 
 ---
 
-## MCP Client Configuration
+## Local Stdio MCP Client Configuration
 
-Add either or both servers to your MCP client configuration (e.g., Claude Desktop, Antigravity, Cursor):
+If you prefer to run the servers locally over stdio instead of using the hosted Netlify endpoints, add either or both servers to your MCP client configuration:
 
 ```json
 {
@@ -125,13 +183,13 @@ Add either or both servers to your MCP client configuration (e.g., Claude Deskto
     "clinicaltrials-gov": {
       "command": "node",
       "args": [
-        "/Users/moscac/dev/moscait/clinical-trials-mcp/packages/clinicaltrials-gov/dist/index.js"
+        "/path/to/clinical-trials-mcp/packages/clinicaltrials-gov/dist/index.js"
       ]
     },
     "nci-cts": {
       "command": "node",
       "args": [
-        "/Users/moscac/dev/moscait/clinical-trials-mcp/packages/nci-cts/dist/index.js"
+        "/path/to/clinical-trials-mcp/packages/nci-cts/dist/index.js"
       ],
       "env": {
         "NCI_API_KEY": "YOUR_NCI_API_KEY"
@@ -187,6 +245,19 @@ Add either or both servers to your MCP client configuration (e.g., Claude Deskto
 
 **Resources:**
 - `nci-cts://trial/{id}` — Trial JSON record by NCI ID or NCT ID
+
+---
+
+## User Feedback
+
+The setup guide has a feedback form built on [Netlify Forms](https://docs.netlify.com/manage/forms/setup/). No email address appears on the page, and no backend code is needed.
+
+- **Spam protection:** a hidden honeypot field (`company`) plus Netlify's built-in spam filtering. Spam goes to a separate tab instead of your inbox.
+- **Fields:** which AI app (optional), message (required), and reply email (optional). The form asks users not to include medical or identifying details.
+- **One-time setup in Netlify:**
+  1. Go to **Forms** and click **Enable form detection**, then redeploy. Netlify only detects forms during a deploy.
+  2. Under **Forms → Form notifications**, add an **Email notification** for the `feedback` form, sent to the address where you want feedback.
+- Submissions appear under **Forms → feedback** in the Netlify dashboard. The free tier includes 100 submissions a month.
 
 ---
 

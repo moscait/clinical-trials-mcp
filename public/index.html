@@ -87,6 +87,22 @@
       }
       ol li, ul li { margin: 0.35rem 0; }
       .small { font-size: 0.9rem; color: #6b7280; }
+      .feedback label { display: block; font-weight: 600; margin-top: 0.9rem; }
+      .feedback select,
+      .feedback textarea,
+      .feedback input[type="email"] {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        font: inherit;
+        font-size: 17px;
+        padding: 0.55rem;
+        margin-top: 0.3rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+      }
+      .feedback button { margin-top: 0.5rem; }
+      .hidden-field { position: absolute; left: -9999px; }
     </style>
   </head>
   <body>
@@ -224,6 +240,41 @@
         any AI app. Your diagnosis, age, and general location are enough.
       </p>
     </div>
+
+    <h2 id="feedback">Send us feedback</h2>
+    <p>
+      Did this help? Did a step not match what you see on your screen? We read
+      every message.
+    </p>
+    <form
+      class="card feedback"
+      name="feedback"
+      method="POST"
+      action="/thanks.html"
+      data-netlify="true"
+      netlify-honeypot="company"
+    >
+      <input type="hidden" name="form-name" value="feedback" />
+      <p class="hidden-field">
+        <label>Leave this empty: <input name="company" tabindex="-1" autocomplete="off" /></label>
+      </p>
+      <label for="fb-app">Which AI app did you use?</label>
+      <select id="fb-app" name="app">
+        <option value="">Choose one (optional)</option>
+        <option>Claude</option>
+        <option>ChatGPT</option>
+        <option>Gemini</option>
+        <option>Grok</option>
+        <option>Microsoft Copilot</option>
+        <option>Other</option>
+      </select>
+      <label for="fb-message">Your message</label>
+      <textarea id="fb-message" name="message" rows="5" required></textarea>
+      <label for="fb-email">Your email (optional, only if you'd like a reply)</label>
+      <input id="fb-email" type="email" name="email" autocomplete="email" />
+      <p class="small">Please don't include medical details or anything that identifies a patient.</p>
+      <button type="submit">Send feedback</button>
+    </form>
 
     <p class="small" style="margin-top: 2rem;">
       Steps last checked December 2026. AI apps change their menus often, so the
