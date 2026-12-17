@@ -1,0 +1,25 @@
+{
+  "name": "clinical-trials-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript MCP servers for ClinicalTrials.gov API v2 and NCI Cancer Clinical Trials Search (CTS) API v2",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "clean": "npm run clean --workspaces",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "npm run typecheck --workspaces && tsc -p tsconfig.netlify.json",
+    "inspect:ctg": "npx @modelcontextprotocol/inspector node packages/clinicaltrials-gov/dist/index.js",
+    "inspect:nci": "npx @modelcontextprotocol/inspector node packages/nci-cts/dist/index.js"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^7.0.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

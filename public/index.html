@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clinical Trials MCP Servers</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 720px;
+        margin: 3rem auto;
+        padding: 0 1.25rem;
+        line-height: 1.6;
+        color: #1a1a1a;
+      }
+      code {
+        background: #f3f4f6;
+        padding: 0.15rem 0.4rem;
+        border-radius: 4px;
+        font-size: 0.92em;
+      }
+      .card {
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        margin: 1rem 0;
+      }
+      h1 { margin-bottom: 0.25rem; }
+      p.lead { color: #4b5563; margin-top: 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Clinical Trials MCP Servers</h1>
+    <p class="lead">
+      Remote Model Context Protocol (MCP) endpoints over Streamable HTTP.
+    </p>
+
+    <div class="card">
+      <h2>ClinicalTrials.gov API v2</h2>
+      <p>Endpoint: <code>/mcp/clinicaltrials-gov</code></p>
+      <p>
+        Queries <code>https://clinicaltrials.gov/api/v2</code> (no API key
+        required; supports JSON/CSV, patient-friendly open-study filtering,
+        version/dataTimestamp, and field stats).
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>NCI Cancer Clinical Trials Search (CTS) API v2</h2>
+      <p>Endpoint: <code>/mcp/nci-cts</code></p>
+      <p>
+        Queries <code>https://clinicaltrialsapi.cancer.gov/api/v2</code>
+        (requires <code>NCI_API_KEY</code> configured in Netlify environment
+        variables).
+      </p>
+    </div>
+  </body>
+</html>
